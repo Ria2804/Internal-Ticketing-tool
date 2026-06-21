@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartQueue | Internal Ticketing & AI Copilot</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-icon">Q</div>
+        <span class="logo-text">SmartQueue</span>
+      </div>
+
+      <nav>
+        <ul class="nav-links">
+          <li class="nav-item active" id="nav-dashboard">
+            <a href="#dashboard">
+              <!-- Dashboard SVG Icon -->
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              Dashboard
+            </a>
+          </li>
+          <li class="nav-item" id="nav-raise-ticket">
+            <a href="#raise-ticket">
+              <!-- Create Ticket SVG Icon -->
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
+              Raise Ticket
+            </a>
+          </li>
+          <li class="nav-item" id="nav-ticket-queue">
+            <a href="#ticket-queue">
+              <!-- Queue SVG Icon -->
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+              Ticket Queue
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Sidebar Footer (Simulation details) -->
+      <div class="sidebar-footer">
+        <div class="sim-info-card">
+          <div class="sim-info-label">Active Simulation Profile:</div>
+          <div class="sim-info-value" id="sim-role-label">
+            <div class="pulse-dot"></div>
+            Employee (Alice Vance)
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN APP PANEL -->
+    <main class="main-content">
+      
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <h1 class="view-title" id="topbar-title">Dashboard & Analytics</h1>
+        
+        <div class="topbar-actions">
+          <!-- Role Switcher -->
+          <div class="role-switcher-container">
+            <button class="role-btn active" id="role-employee-btn">Employee View</button>
+            <button class="role-btn" id="role-agent-btn">Agent View</button>
+          </div>
+
+          <!-- Developer Demo Options -->
+          <button class="system-status-btn" id="demo-panel-toggle-btn">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+            Demo Panel
+          </button>
+        </div>
+      </header>
+
+      <!-- PAGE 1: DASHBOARD & ANALYTICS -->
+      <section class="page-container active" id="page-dashboard">
+        <div class="dashboard-grid">
+          
+          <!-- Stat cards row -->
+          <div class="stats-row">
+            <div class="card stat-card">
+              <div class="stat-icon-wrapper primary">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>
+              </div>
+              <div class="stat-content">
+                <span class="stat-number" id="stat-total-tickets">8</span>
+                <span class="stat-label">Total Submissions</span>
+              </div>
+            </div>
+
+            <div class="card stat-card">
+              <div class="stat-icon-wrapper warning">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div class="stat-content">
+                <span class="stat-number" id="stat-open-tickets">3</span>
+                <span class="stat-label">Open / In Progress</span>
+              </div>
+            </div>
+
+            <div class="card stat-card">
+              <div class="stat-icon-wrapper success">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div class="stat-content">
+                <span class="stat-number" id="stat-resolved-tickets">5</span>
+                <span class="stat-label">Resolved / Closed</span>
+              </div>
+            </div>
+
+            <div class="card stat-card" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(17, 25, 40, 0.65) 100%); border-color: rgba(16, 185, 129, 0.25);">
+              <div class="stat-icon-wrapper success" style="background-color: rgba(16, 185, 129, 0.1);">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <div class="stat-content">
+                <span class="stat-number" id="stat-deflection-rate" style="color: #6ee7b7;">27%</span>
+                <span class="stat-label">AI Deflection Rate</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="charts-row">
+            <div class="card chart-card">
+              <div class="chart-header">
+                <div>
+                  <h3 class="chart-title">Ticket Trend Over Time</h3>
+                  <span class="chart-subtitle">Created (Indigo) vs Resolved (Green)</span>
+                </div>
+              </div>
+              <div class="chart-body">
+                <canvas id="canvas-volume"></canvas>
+              </div>
+            </div>
+
+            <div class="card chart-card">
+              <div class="chart-header">
+                <div>
+                  <h3 class="chart-title">Submissions by Department</h3>
+                  <span class="chart-subtitle">Distribution across categories</span>
+                </div>
+              </div>
+              <div class="chart-body">
+                <canvas id="canvas-category"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Metric Row 3: Bar & AI Performance -->
+          <div class="charts-row">
+            <div class="card chart-card">
+              <div class="chart-header">
+                <div>
+                  <h3 class="chart-title">Average Resolution Time by Department</h3>
+                  <span class="chart-subtitle">Calculated in hours from resolution history</span>
+                </div>
+              </div>
+              <div class="chart-body">
+                <canvas id="canvas-res-time"></canvas>
+              </div>
+            </div>
+
+            <!-- AI Impact panel -->
+            <div class="card" style="display: flex; flex-direction: column;">
+              <h3 class="chart-title" style="margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color: var(--secondary);"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                AI Assistant ROI Metrics
+              </h3>
+              
+              <div class="ai-impact-section">
+                <div class="ai-impact-card">
+                  <span class="ai-impact-title">Auto-Routing</span>
+                  <span class="ai-impact-value" id="ai-impact-auto-rate">100%</span>
+                  <span class="ai-impact-desc">AI accuracy route</span>
+                </div>
+                <div class="ai-impact-card">
+                  <span class="ai-impact-title">AI Ticket Deflections</span>
+                  <span class="ai-impact-value" id="ai-impact-deflections">3</span>
+                  <span class="ai-impact-desc">Solved via suggestions</span>
+                </div>
+                <div class="ai-impact-card">
+                  <span class="ai-impact-title">Agent Time Saved</span>
+                  <span class="ai-impact-value" id="ai-impact-hours-saved">5.8 hrs</span>
+                  <span class="ai-impact-desc">Auto-draft templates</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PAGE 2: RAISE TICKET (EMPLOYEE WORKSPACE) -->
+      <section class="page-container" id="page-raise-ticket">
+        <div class="ticket-form-layout">
+          
+          <!-- Raise Ticket Form Card -->
+          <div class="card">
+            <h2 class="form-title">Submit Support Ticket</h2>
+            
+            <form id="raise-ticket-form">
+              <div class="form-group">
+                <label class="form-label" for="ticket-title">Short Summary / Title</label>
+                <input class="form-control" type="text" id="ticket-title" placeholder="e.g. Cannot connect to VPN gateway" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="ticket-desc">Describe the Issue (Provide details for the AI Assistant)</label>
+                <textarea class="form-control" id="ticket-desc" placeholder="Provide technical details, symptoms, error messages, or request context..." required></textarea>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <div class="category-selection-container">
+                    <label class="form-label" for="ticket-category" style="margin-bottom: 0;">Department</label>
+                    <span class="ai-badge" id="ticket-ai-badge">✨ AI Categorized: IT</span>
+                  </div>
+                  <select class="form-control" id="ticket-category" style="margin-top: 8px;">
+                    <option value="IT">IT Support</option>
+                    <option value="HR">Human Resources</option>
+                    <option value="Finance">Finance & Billing</option>
+                    <option value="Admin">Office Facilities / Admin</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="ticket-urgency">Urgency Level</label>
+                  <select class="form-control" id="ticket-urgency">
+                    <option value="Low">Low (No business disruption)</option>
+                    <option value="Medium" selected>Medium (Standard business task)</option>
+                    <option value="High">High (Impacting production workload)</option>
+                    <option value="Critical">Critical (Immediate system blocker)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 10px;">
+                <button class="btn btn-secondary" type="button" onclick="resetTicketForm()">Clear</button>
+                <button class="btn btn-primary" type="submit" id="submit-ticket-btn">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                  Submit Ticket
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- AI Copilot Sidepanel -->
+          <div class="card copilot-card">
+            <div class="copilot-header">
+              <!-- AI Sparkles SVG Icon -->
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM17 17a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2h-2zM12 8V4m0 0L9 7m3-3l3 3M8 12H4m0 0l3-3m-3 3l3 3m12-3h-4m0 0l3-3m-3 3l3 3"/></svg>
+              <span>AI Real-time Copilot</span>
+            </div>
+            
+            <div class="copilot-status" id="copilot-status-box">
+              <span style="color: var(--text-muted);">Describe your issue to activate the AI Copilot.</span>
+            </div>
+
+            <div>
+              <h4 style="font-size: 13px; font-weight: 600; margin-bottom: 10px; color: var(--text-primary);">Similar Resolved Tickets:</h4>
+              <div class="similar-tickets-container" id="similar-tickets-list">
+                <!-- Injected via JavaScript -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PAGE 3: TICKET QUEUE (LIST & KANBAN COEXISTING) -->
+      <section class="page-container" id="page-ticket-queue">
+        
+        <!-- Queue filter bar -->
+        <div class="queue-header-row">
+          
+          <div class="search-filter-bar">
+            <!-- Search field -->
+            <div class="search-input-wrapper">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <input class="form-control search-input" type="text" id="queue-search" placeholder="Search ticket ID, title, description, or employee...">
+            </div>
+
+            <!-- Filters -->
+            <select class="form-control filter-select" id="filter-category">
+              <option value="all">All Departments</option>
+              <option value="IT">IT Support</option>
+              <option value="HR">HR</option>
+              <option value="Finance">Finance</option>
+              <option value="Admin">Admin</option>
+            </select>
+
+            <select class="form-control filter-select" id="filter-urgency">
+              <option value="all">All Urgency</option>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+              <option value="Critical">Critical</option>
+            </select>
+          </div>
+
+          <!-- View Toggle Layout buttons -->
+          <div class="view-toggle">
+            <button class="view-toggle-btn active" id="toggle-list-btn">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+              List View
+            </button>
+            <button class="view-toggle-btn" id="toggle-kanban-btn">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2m5 3v10m0-10a2 2 0 012-2h2a2 2 0 012 2v10a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              Kanban Board
+            </button>
+          </div>
+
+        </div>
+
+        <div class="queue-content-area">
+          
+          <!-- LAYOUT A: LIST VIEW (TABLE) -->
+          <div class="card ticket-table-wrapper" id="queue-list-view">
+            <table class="ticket-table">
+              <thead>
+                <tr>
+                  <th>Ticket ID</th>
+                  <th>Title Summary</th>
+                  <th>Department</th>
+                  <th>Urgency</th>
+                  <th>Status</th>
+                  <th>Raised By</th>
+                  <th>Date Created</th>
+                </tr>
+              </thead>
+              <tbody id="ticket-table-body">
+                <!-- Injected via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- LAYOUT B: KANBAN VIEW (DRAG & DROP DRIVEN) -->
+          <div class="kanban-board" id="queue-kanban-view" style="display: none;">
+            
+            <!-- Open Column -->
+            <div class="kanban-column" id="column-open">
+              <div class="kanban-column-header">
+                <span style="color: #22d3ee;">Open</span>
+                <span class="kanban-ticket-count" id="count-open">0</span>
+              </div>
+              <div class="kanban-card-list" data-status="Open" id="kanban-list-open">
+                <!-- Drag cards go here -->
+              </div>
+            </div>
+
+            <!-- In Progress Column -->
+            <div class="kanban-column" id="column-inprogress">
+              <div class="kanban-column-header">
+                <span style="color: #fbbf24;">In Progress</span>
+                <span class="kanban-ticket-count" id="count-inprogress">0</span>
+              </div>
+              <div class="kanban-card-list" data-status="In Progress" id="kanban-list-inprogress">
+                <!-- Drag cards go here -->
+              </div>
+            </div>
+
+            <!-- Resolved Column -->
+            <div class="kanban-column" id="column-resolved">
+              <div class="kanban-column-header">
+                <span style="color: #34d399;">Resolved</span>
+                <span class="kanban-ticket-count" id="count-resolved">0</span>
+              </div>
+              <div class="kanban-card-list" data-status="Resolved" id="kanban-list-resolved">
+                <!-- Drag cards go here -->
+              </div>
+            </div>
+
+            <!-- Closed Column -->
+            <div class="kanban-column" id="column-closed">
+              <div class="kanban-column-header">
+                <span style="color: #9ca3af;">Closed</span>
+                <span class="kanban-ticket-count" id="count-closed">0</span>
+              </div>
+              <div class="kanban-card-list" data-status="Closed" id="kanban-list-closed">
+                <!-- Drag cards go here -->
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- TICKET DETAILS MODAL DIALOG -->
+  <div class="modal-overlay" id="ticket-modal">
+    <div class="modal-content-card">
+      
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <span class="modal-ticket-id" id="modal-id">TICK-XXXX</span>
+          <h2 class="modal-ticket-title" id="modal-title">Ticket Title</h2>
+          <div class="modal-badges">
+            <span class="badge-tag" id="modal-status-badge">Status</span>
+            <span class="badge-tag" id="modal-urgency-badge">Urgency</span>
+          </div>
+        </div>
+        
+        <button class="close-modal-btn" id="close-modal-btn">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+        
+        <!-- Left details pane: Desc, AI Draft, Thread -->
+        <div class="modal-body-left">
+          
+          <div class="meta-group">
+            <span class="meta-label">Ticket Description</span>
+            <div class="ticket-desc-box" id="modal-desc-content">Ticket issue description goes here...</div>
+          </div>
+
+          <!-- AI Suggested Reply Draft Card (Agent view only) -->
+          <div class="ai-draft-card" id="modal-ai-draft-card">
+            <div class="ai-draft-header">
+              <span style="display: flex; align-items: center; gap: 6px;">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                AI Draft Assistant
+              </span>
+              <span style="color: #6ee7b7; font-size: 11px;">✨ Suggested Response Ready</span>
+            </div>
+            <div class="ai-draft-text" id="modal-ai-draft-text">Generating suggested answer...</div>
+            <div class="ai-draft-actions">
+              <button class="btn btn-secondary ai-draft-btn-small" id="modal-use-draft-btn">Insert Suggested Draft</button>
+            </div>
+          </div>
+
+          <!-- Communication Thread -->
+          <div class="thread-section">
+            <h3 class="thread-title">Discussion & Activity Thread</h3>
+            <div class="thread-messages" id="modal-thread-messages">
+              <!-- Message bubbles -->
+            </div>
+            
+            <!-- Send reply form -->
+            <form id="modal-reply-form">
+              <div class="reply-input-wrapper">
+                <textarea class="form-control" id="modal-reply-input" placeholder="Type a response or issue updates..." required style="min-height: 70px;"></textarea>
+                <div style="display: flex; justify-content: flex-end;">
+                  <button class="btn btn-primary btn-success" type="submit" style="padding: 8px 16px; font-size: 13px;">
+                    Send Reply
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+        </div>
+
+        <!-- Right details pane: Meta tags, actions, audit logs -->
+        <div class="modal-body-right">
+          
+          <div class="meta-group">
+            <span class="meta-label">Raised By</span>
+            <span class="meta-value" id="modal-creator">John Doe</span>
+          </div>
+
+          <!-- Agent Actions (Assign, Status, Resolution details) -->
+          <div id="modal-agent-controls" style="display: none;">
+            <div class="meta-group" style="margin-bottom: 12px;">
+              <label class="meta-label" for="modal-assignee-select" style="margin-bottom: 6px; display: block;">Assignee Agent</label>
+              <select class="form-control" id="modal-assignee-select" style="padding: 8px 12px; font-size: 13px;">
+                <!-- Agents list loaded via JS -->
+              </select>
+            </div>
+
+            <div class="meta-group" style="margin-bottom: 12px;">
+              <label class="meta-label" for="modal-status-select" style="margin-bottom: 6px; display: block;">Lifecycle Status</label>
+              <select class="form-control" id="modal-status-select" style="padding: 8px 12px; font-size: 13px;">
+                <option value="Open">Open</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Closed">Closed</option>
+              </select>
+            </div>
+
+            <div class="meta-group" id="modal-res-notes-group" style="margin-bottom: 16px; display: none;">
+              <label class="meta-label" for="modal-res-notes-input" style="margin-bottom: 6px; display: block;">Resolution Details</label>
+              <textarea class="form-control" id="modal-res-notes-input" placeholder="Explain the root cause and resolution step details..." style="min-height: 80px; font-size: 12px; padding: 10px;"></textarea>
+            </div>
+
+            <button class="btn btn-primary" id="modal-save-changes-btn" style="width: 100%; padding: 10px; font-size: 13px;">
+              Save Ticket Updates
+            </button>
+          </div>
+
+          <!-- Audit Log Timeline -->
+          <div class="timeline-section">
+            <span class="meta-label">Ticket Audit Timeline</span>
+            <div class="timeline-list" id="modal-timeline-list">
+              <!-- Logs loaded here -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- DEVELOPER DEMO FLOATING SETTINGS OVERLAY -->
+  <div class="demo-panel-overlay" id="demo-panel">
+    <div class="demo-panel-header">
+      <h3 class="demo-panel-title">Developer Demo Tools</h3>
+      <button class="close-modal-btn" id="demo-panel-close-btn" style="padding: 2px;">&times;</button>
+    </div>
+    
+    <div>
+      <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px;">
+        Use these controls to simulate different states, force AI triggers, and inspect data changes instantly.
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        
+        <!-- Select Active Agent Profile -->
+        <div class="meta-group">
+          <label class="meta-label" for="agent-name-select" style="margin-bottom: 6px; display: block;">Simulated Support Agent</label>
+          <select class="form-control" id="agent-name-select" style="padding: 8px; font-size: 13px;">
+            <option value="Jane Doe">Jane Doe (IT Support)</option>
+            <option value="John Smith">John Smith (HR Lead)</option>
+            <option value="Sarah Connor">Sarah Connor (Finance Analyst)</option>
+            <option value="Tom Davis">Tom Davis (Admin Officer)</option>
+          </select>
+        </div>
+
+        <!-- Inject Ticket Trigger -->
+        <button class="btn btn-secondary" id="demo-trigger-ticket-btn" style="font-size: 12px; padding: 8px;">
+          🚨 Inject Critical IT Ticket
+        </button>
+
+        <!-- Inject Deflection Trigger -->
+        <button class="btn btn-secondary" id="demo-force-deflect-btn" style="font-size: 12px; padding: 8px;">
+          ✨ Inject AI Ticket Deflection
+        </button>
+
+        <!-- Reset database button -->
+        <button class="btn btn-danger" id="demo-reset-btn" style="font-size: 12px; padding: 8px; background-color: var(--danger); color: white;">
+          Reset local Database
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION SCRIPTS -->
+  <script src="data.js"></script>
+  <script src="ai.js"></script>
+  <script src="analytics.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
